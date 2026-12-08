@@ -20,6 +20,9 @@ test("Testeo el addOne del modelo", (t) => {
 });
 
 test("Testeo el save del modelo", (t) => {
+  t.teardown(() => {
+  jsonfile.writeFileSync(__dirname + "/contacts.json", contactsObject);
+});
   const model = new ContactsCollection();
   model.load();
   const mockContact = {

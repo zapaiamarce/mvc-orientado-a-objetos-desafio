@@ -1,13 +1,24 @@
 import { ContactsController, ContactsControllerOptions } from "./controllers";
+import minimist = require("minimist");
 
-function parseaParams(argv): ContactsControllerOptions {
-  // parsear el argv usando https://www.npmjs.com/package/minimist
-  return {
-    action: null,
-    params: null,
-  };
+function parseaParams(argv: string[]): ContactsControllerOptions {
+  const {
+    action: actionValue,
+    _: _positionalArgs,
+    ...params
+  } = minimist(argv.slice(2));
+
+  const action = (actionValue as ContactsControllerOptions["action"]) || null;
+
+  return { action, params };
 }
 
-function main() {}
+function main() {
+  const options = parseaParams(process.argv);
+  const controller = new ContactsController();
+  const response = controller.processOptions(options);
+
+  console.log(response);
+}
 
 main();
